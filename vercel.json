@@ -1,0 +1,17 @@
+{
+  "buildCommand": "prisma generate && next build",
+  "outputDirectory": ".next",
+  "devCommand": "next dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "env": {
+    "DATABASE_URL": "@database_url",
+    "DIRECT_URL": "@direct_url",
+    "OPENSEARCH_HOST": "@opensearch_host",
+    "OPENSEARCH_ADMIN_PASSWORD": "@opensearch_admin_password",
+    "NEXT_PUBLIC_INGEST_URL": "@ingest_url",
+    "NEXT_PUBLIC_APP_URL": "@app_url",
+    "API_SECRET_KEY": "@api_secret_key",
+    "JWT_SECRET": "@jwt_secret"
+  }
+}

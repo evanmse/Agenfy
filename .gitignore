@@ -1,0 +1,81 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+/agent-ui/__pycache__
+/agent-ui/*.pyc
+/agent-ui/venv
+/agent-ui/.venv
+
+# testing
+/coverage
+*.test.ts.snap
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+/dist
+
+# misc
+.DS_Store
+*.pem
+*.log
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# local env files
+.env
+.env*.local
+.env.production
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# prisma
+/prisma/migrations
+/prisma/*.db
+/prisma/*.db-journal
+
+# agent binaries and packages
+/public/agents/binaries/*
+!/public/agents/binaries/.gitkeep
+/public/agents/packages/*
+!/public/agents/packages/.gitkeep
+
+# logs
+/logs
+*.log
+/var/log/*
+
+# backups
+/backups
+*.sql
+*.sql.gz
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store

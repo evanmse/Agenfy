@@ -1,0 +1,90 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider          = "postgresql"
+  url               = env("DATABASE_URL")
+  directUrl         = env("DIRECT_URL")
+  relationMode      = "prisma"
+}
+
+model Client {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  apiKeys ApiKey[]
+  agents  Agent[]
+
+  @@map("clients")
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  clientId   String
+  name       String
+  keyId      String    @unique // OpenSearch API Key ID
+  keySecret  String // Encrypted
+  encodedKey String // Base64 encoded
+  createdAt  DateTime  @default(now())
+  revokedAt  DateTime?
+  lastUsedAt DateTime?
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@map("api_keys")
+}
+
+model Agent {
+  id            String   @id @default(cuid())
+  clientId      String
+  hostname      String
+  osType        String // 'windows' | 'linux' | 'macos'
+  osVersion     String
+  agentVersion  String
+  status        String   @default("pending") // 'active' | 'inactive' | 'error' | 'pending'
+  lastHeartbeat DateTime?
+  ipAddress     String?
+  configVersion String
+  installedAt   DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@unique([clientId, hostname])
+  @@map("agents")
+}
+
+model AgentHealth {
+  id              String   @id @default(cuid())
+  agentId         String
+  status          String
+  eventsProcessed Int      @default(0)
+  errors          String[] @default([])
+  cpuUsage        Float?
+  memoryUsage     Float?
+  recordedAt      DateTime @default(now())
+
+  @@index([agentId, recordedAt])
+  @@map("agent_health")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String // 'create_client', 'generate_key', 'revoke_key', 'download_agent', etc.
+  resource  String // Client ID, Agent ID, etc.
+  details   Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("audit_logs")
+}
